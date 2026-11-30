@@ -1,0 +1,474 @@
+{
+    "_lisezmoi": "Contenu des 24 cases. Tout ce qui contient « À COMPLÉTER » est à remplacer par Alexis ; la liste 'todo' de chaque case dit quoi fournir. Budget total : 5 € maximum (seules les cachettes 8 et 16 coûtent quelque chose). Calendrier réel : 18/12 = 1 an + notre Noël (hôtel-spa, peluche offerte le soir) ; 19-20 = parents d'Alexis à l'appart, grands-parents de Marie le 20 ; 21 au matin = Marie part dans le Nord, Alexis à Troyes : du 21 au 24, rien qui demande sa présence. Types : note, photo, video, bon, defi, cachette (petit cadeau physique caché), indice, collector (case 24 : une de journal qui récapitule les 23 éditions, puis texte + bon). Les médias vont dans /public/media/.",
+    "destinataire": "Marie",
+    "expediteur": "Alexis",
+    "annee": 2026,
+    "timezone": "Europe/Paris",
+    "smsVers": "0781771197",
+    "days": [
+        {
+            "day": 1,
+            "type": "bon",
+            "kicker": "Édition du 1er décembre · le mot de la rédaction",
+            "headline": "Bienvenue dans ton journal de l'Avent",
+            "text": "Ma petite chérie, chaque matin jusqu'à Noël, une nouvelle édition t'attend sur le sapin : des mots, des souvenirs, quelques surprises. Pour ouvrir le bal, une promesse valable dès ce soir. Interdiction de tricher, la rédaction surveille.",
+            "signature": "— Le Scrib, pour la rédaction",
+            "media": null,
+            "poster": null,
+            "caption": null,
+            "voucher": {
+                "title": "Un câlin de 10 minutes sous le plaid",
+                "details": "Valable dès ce matin. Renouvelable sans limite.",
+                "validUntil": "2026-12-31"
+            },
+            "cachette": null,
+            "todo": [],
+            "lien": null
+        },
+        {
+            "day": 2,
+            "type": "photo",
+            "kicker": "Édition du 2 décembre · archives",
+            "headline": "Notre toute première photo",
+            "text": "Les archives de la rédaction ont retrouvé ce cliché. Rien n'a changé : tu as toujours un aussi beau sourire.",
+            "signature": "— Alexis",
+            "media": "/media/02.jpg",
+            "poster": null,
+            "caption": "Aubervilliers, 31 octobre 2026 ✦",
+            "voucher": null,
+            "cachette": null,
+            "todo": [
+                "À COMPLÉTER : la première photo de vous deux (/media/02.jpg)"
+            ],
+            "lien": null
+        },
+        {
+            "day": 3,
+            "type": "bon",
+            "kicker": "Édition du 3 décembre · petites annonces",
+            "headline": "Bon pour un petit-déj au lit",
+            "text": "Pain au chocolat, chocolat chaud comme tu l'aimes.",
+            "signature": "— Tchotchina cappuccina",
+            "media": null,
+            "poster": null,
+            "caption": null,
+            "voucher": {
+                "title": "Un petit-déj au lit",
+                "details": "Viennoiseries comprises. Joli plateau si possible.",
+                "validUntil": "2027-01-31"
+            },
+            "cachette": null,
+            "todo": [],
+            "lien": null
+        },
+        {
+            "day": 4,
+            "type": "bon",
+            "kicker": "Édition du 4 décembre · édition régionale",
+            "headline": "Bon pour une soirée ch'ti",
+            "text": "Biloute, tu as gagné un bon pour : une soirée purée maroilles maison.",
+            "signature": "— Tchotchina",
+            "media": null,
+            "poster": null,
+            "caption": null,
+            "voucher": {
+                "title": "Soirée ch'ti",
+                "details": "Purée maroilles maison.",
+                "validUntil": "2026-12-31"
+            },
+            "cachette": null,
+            "todo": [],
+            "lien": null
+        },
+        {
+            "day": 5,
+            "type": "bon",
+            "kicker": "Édition du samedi 5 décembre · sorties",
+            "headline": "Bon pour une balade au marché de Noël",
+            "text": "Maria de la pampa, on sort ce weekend voir le marché de Noël, bien emmitouflés. Au retour, chocolat chaud maison et plaid vichy.",
+            "signature": "— Alexis",
+            "media": null,
+            "poster": null,
+            "caption": null,
+            "voucher": {
+                "title": "Balade au marché de Noël",
+                "details": "Chocolat chaud maison au retour.",
+                "validUntil": "2026-12-24"
+            },
+            "cachette": null,
+            "todo": [],
+            "lien": null
+        },
+        {
+            "day": 6,
+            "type": "bon",
+            "kicker": "Édition du dimanche 6 décembre · beauté",
+            "headline": "Bon pour un dimanche coquette",
+            "text": "Séance beauté à domicile : masque, vernis, et moi en assistant très appliqué (je vais déborder, c'est prévu). Tu choisis la couleur, je choisis la playlist.",
+            "signature": "— Tchotchina",
+            "media": null,
+            "poster": null,
+            "caption": null,
+            "voucher": {
+                "title": "Dimanche coquette",
+                "details": "Masque + vernis posé par ton assistant. Avec tes produits.",
+                "validUntil": "2027-01-31"
+            },
+            "cachette": null,
+            "todo": [],
+            "lien": null
+        },
+        {
+            "day": 7,
+            "type": "photo",
+            "kicker": "Édition du 7 décembre · exclusif",
+            "headline": "Un souvenir refait surface",
+            "text": "Fraicheur et jeu de lumière, heureusement que tu étais là pour me réchauffer (le coeur) et illuminer cette soirée.",
+            "signature": "— Le Scrib",
+            "media": "/media/07.jpg",
+            "poster": null,
+            "caption": "Notre premier date en couple ✦",
+            "voucher": null,
+            "cachette": null,
+            "todo": [
+                "À COMPLÉTER : une photo souvenir d'un hiver ou d'un Noël ensemble (/media/07.jpg)"
+            ],
+            "lien": null
+        },
+        {
+            "day": 8,
+            "type": "cachette",
+            "kicker": "Édition du 8 décembre · édition régionale",
+            "headline": "Un colis pour Biloute",
+            "text": "La rédaction a reçu un petit colis en provenance directe de ch'Nord, adressé à une certaine Biloute. Lève-toi, il t'attend pour de vrai.",
+            "signature": "— Alexis",
+            "media": null,
+            "poster": null,
+            "caption": null,
+            "voucher": null,
+            "cachette": {
+                "indice": "Regarde sous le sapin",
+                "cadeau": "Un petit sachet de Bêtises de Cambrai"
+            },
+            "todo": [
+                "À COMPLÉTER : acheter les Bêtises de Cambrai (rayon confiserie, ≈ 2 €) et les poser sous le sapin le 7 au soir"
+            ],
+            "lien": null
+        },
+        {
+            "day": 9,
+            "type": "note",
+            "kicker": "Édition du 9 décembre · horoscope",
+            "headline": "L'horoscope du jour",
+            "text": "Cancer. Amour : quelqu'un pense très fort à toi (c'est moi). Travail : tes futurs articles vont faire un carton. Conseil du jour : un chocolat chaud, au moins.",
+            "signature": "— Alexis",
+            "media": null,
+            "poster": null,
+            "caption": null,
+            "voucher": null,
+            "cachette": null,
+            "todo": [],
+            "lien": null
+        },
+        {
+            "day": 10,
+            "type": "bon",
+            "kicker": "Édition du 10 décembre · petites annonces",
+            "headline": "Bon pour une soirée Ghibli",
+            "text": "Le film Ghibli de ton choix, le plaid, le chocolat chaud, et moi qui ne regarde pas mon téléphone.",
+            "signature": "— Tchotchina",
+            "media": null,
+            "poster": null,
+            "caption": null,
+            "voucher": {
+                "title": "Soirée Ghibli",
+                "details": "Film au choix. Chocolat chaud inclus.",
+                "validUntil": "2027-01-31"
+            },
+            "cachette": null,
+            "todo": [],
+            "lien": null
+        },
+        {
+            "day": 11,
+            "type": "bon",
+            "kicker": "Édition du 11 décembre · mode",
+            "headline": "Bon pour une journée shopping",
+            "text": "Ton styliste perso t'accompagne. Je porte les sacs, je donne mon avis seulement si tu me le demandes.",
+            "signature": "— Alexis",
+            "media": null,
+            "poster": null,
+            "caption": null,
+            "voucher": {
+                "title": "Journée shopping avec styliste perso",
+                "details": "Pause café-gâteau incluse.",
+                "validUntil": "2027-01-31"
+            },
+            "cachette": null,
+            "todo": [],
+            "lien": null
+        },
+        {
+            "day": 12,
+            "type": "defi",
+            "kicker": "Édition du samedi 12 décembre · rubrique défis",
+            "headline": "Défi déco : on fabrique une décoration",
+            "text": "Une décoration pour le sapin, faite à quatre mains avec ce qu'on a à la maison : ruban, papier, pommes de pin ramassées. Vichy obligatoire, cerises ou citrons en option.",
+            "signature": "— Alexis",
+            "media": null,
+            "poster": null,
+            "caption": null,
+            "voucher": {
+                "title": "Atelier déco à deux",
+                "details": "Matériel de récup, zéro dépense.",
+                "validUntil": "2026-12-24"
+            },
+            "cachette": null,
+            "todo": [],
+            "lien": null
+        },
+        {
+            "day": 13,
+            "type": "photo",
+            "kicker": "Édition du dimanche 13 décembre · archives",
+            "headline": "Carte postale",
+            "text": "Si je devais revivre une journée avec toi, je choisirais celle-là.",
+            "signature": "— Alexis",
+            "media": "/media/13.jpg",
+            "poster": null,
+            "caption": "Dordogne, 14 août 2026 ✦",
+            "voucher": null,
+            "cachette": null,
+            "todo": [
+                "À COMPLÉTER : une photo de vacances ou de voyage ensemble (/media/13.jpg)"
+            ],
+            "lien": null
+        },
+        {
+            "day": 14,
+            "type": "cachette",
+            "kicker": "Édition du 14 décembre · accréditation",
+            "headline": "Ta carte de presse officielle",
+            "text": "La rédaction (enfin, Le Scrib) t'a nommée rédactrice en chef du Petit Journal de l'Avent. Ton accréditation t'attend pour de vrai.",
+            "signature": "— Le Scrib",
+            "media": null,
+            "poster": null,
+            "caption": null,
+            "voucher": null,
+            "cachette": {
+                "indice": "Regarde sur le frigo",
+                "cadeau": "Une « carte de presse » faite main (0 €) : format carte bancaire, imprimée ou dessinée sur du papier épais. « Le Petit Journal de l'Avent · Carte de presse · Marie Zeggaï, rédactrice en chef · Accès illimité aux 24 éditions · Valable jusqu'au 24/12/2026 », une photo d'elle, ta signature."
+            },
+            "todo": [
+                "À COMPLÉTER : fabriquer la carte avant le 14 (imprimante ou feutres + carton) et l'aimanter sur le frigo le 13 au soir"
+            ],
+            "lien": null
+        },
+        {
+            "day": 15,
+            "type": "bon",
+            "kicker": "Édition du 15 décembre · petites annonces",
+            "headline": "Bon pour aller voir des orchidées",
+            "text": "Ta fleur préférée, en vrai et par dizaines : une balade dans une serre ou un jardin botanique. Tu fais les photos, je fais le guide (mal).",
+            "signature": "— Tchotchina",
+            "media": null,
+            "poster": null,
+            "caption": null,
+            "voucher": {
+                "title": "Balade orchidées",
+                "details": "Serre ou jardin botanique, entrée gratuite si possible.",
+                "validUntil": "2027-01-31"
+            },
+            "cachette": null,
+            "todo": [
+                "À COMPLÉTER : une serre ou un jardin botanique gratuit près de chez vous (ex. la serre du Jardin des Plantes à Lille)"
+            ],
+            "lien": null
+        },
+        {
+            "day": 16,
+            "type": "cachette",
+            "kicker": "Édition du 16 décembre · chasse au trésor",
+            "headline": "Deuxième colis à la rédaction",
+            "text": "Encore un. Lève-toi, c'est pour de vrai.",
+            "signature": "— Alexis",
+            "media": null,
+            "poster": null,
+            "caption": null,
+            "voucher": null,
+            "cachette": {
+                "indice": "Regarde sur mon bureau",
+                "cadeau": "Une barrette nœud"
+            },
+            "todo": [
+                "À COMPLÉTER : acheter la barrette nœud (≈ 2-3 €) et la poser sur ton bureau le 15 au soir"
+            ],
+            "lien": null
+        },
+        {
+            "day": 17,
+            "type": "indice",
+            "kicker": "Édition du 17 décembre · enquête exclusive",
+            "headline": "Indice n° 1 : c'est doux",
+            "text": "Demain, on fête notre Noël à nous. La rédaction a ouvert une enquête sur ton cadeau. Premier élément : c'est doux. Elle n'en dira pas plus (pour l'instant).",
+            "signature": "— Le Scrib, envoyé spécial",
+            "media": null,
+            "poster": null,
+            "caption": null,
+            "voucher": null,
+            "cachette": null,
+            "todo": [],
+            "lien": null
+        },
+        {
+            "day": 18,
+            "type": "note",
+            "kicker": "Édition spéciale · 18 décembre · 1 an & notre Noël",
+            "headline": "Un an. Édition anniversaire",
+            "text": "À COMPLÉTER : ta lettre des 1 an, qui commence par « Ma petite chérie, », 5 à 8 lignes : comment tout a commencé, un moment précis de l'année, ce que tu as hâte de vivre avec elle. Puis une phrase sur la journée (hôtel + spa, et notre Noël à nous ce soir). P.S. de la rédaction : dernier indice, il adore les glands. Réponse ce soir ✦",
+            "signature": "— Ton Tchotchina",
+            "media": null,
+            "poster": null,
+            "caption": null,
+            "voucher": null,
+            "cachette": null,
+            "todo": [
+                "À COMPLÉTER : écrire la lettre des 1 an",
+                "À COMPLÉTER : adapter la phrase sur l'hôtel-spa si c'est encore une surprise pour elle",
+                "À COMPLÉTER : emporter la peluche à l'hôtel"
+            ],
+            "lien": null
+        },
+        {
+            "day": 19,
+            "type": "bon",
+            "kicker": "Édition du samedi 19 décembre · visite officielle",
+            "headline": "Week-end de grande visite",
+            "text": "Aujourd'hui mes parents découvrent notre appart pour la première fois. Merci d'être aussi accueillante, ça compte énormément pour moi. Et pour après toute cette agitation, un bon rien que pour nous deux.",
+            "signature": "— Le Scrib",
+            "media": null,
+            "poster": null,
+            "caption": null,
+            "voucher": {
+                "title": "Une soirée rien que nous deux",
+                "details": "À ton retour du Nord : pas de visite, pas de téléphone, ton plat préféré.",
+                "validUntil": "2027-01-31"
+            },
+            "cachette": null,
+            "todo": [],
+            "lien": null
+        },
+        {
+            "day": 20,
+            "type": "photo",
+            "kicker": "Édition du dimanche 20 décembre · archives",
+            "headline": "Ma photo préférée de toi",
+            "text": "Celle-là, je la regarde plus souvent que tu ne le crois.",
+            "signature": "— Alexis",
+            "media": "/media/20.jpg",
+            "poster": null,
+            "caption": "Plénitude Arena, 1er avril",
+            "voucher": null,
+            "cachette": null,
+            "todo": [
+                "À COMPLÉTER : ta photo préférée d'elle (/media/20.jpg)"
+            ],
+            "lien": null
+        },
+        {
+            "day": 21,
+            "type": "note",
+            "kicker": "Édition du 21 décembre · spécial voyage",
+            "headline": "Paris → ch'Nord : la bande-son du trajet",
+            "text": "Ce matin tu pars retrouver ta famille avec tes grands-parents. Je ne suis pas dans la voiture, alors j'ai glissé une playlist pour le trajet. Fais un bisou au Nord de ma part, Biloute.",
+            "signature": "— Tchotchina",
+            "media": null,
+            "poster": null,
+            "caption": null,
+            "voucher": null,
+            "cachette": null,
+            "todo": [
+                "À COMPLÉTER : préparer la playlist (15-20 titres : vos chansons, ses artistes préférés) avant le 21 et coller le lien"
+            ],
+            "lien": "À COMPLÉTER : lien de la playlist (Spotify, Deezer ou Apple Music)"
+        },
+        {
+            "day": 22,
+            "type": "defi",
+            "kicker": "Édition du 22 décembre · correspondance",
+            "headline": "Défi : envoie des nouvelles du Nord",
+            "text": "La rédaction manque d'images. Mission du jour : une photo de toi devant le sapin familial, et si possible ta grand-mère qui dit « Joyeux Noël Alexis ». À envoyer à ton envoyé spécial, coincé à Troyes.",
+            "signature": "— Le Scrib, envoyé spécial",
+            "media": null,
+            "poster": null,
+            "caption": null,
+            "voucher": {
+                "title": "Défi correspondance",
+                "details": "Photo du sapin familial + bonus grand-mère.",
+                "validUntil": "2026-12-24"
+            },
+            "cachette": null,
+            "todo": [],
+            "lien": null
+        },
+        {
+            "day": 23,
+            "type": "photo",
+            "kicker": "Édition du 23 décembre · archives toutes fraîches",
+            "headline": "Notre Noël à nous",
+            "text": "Pendant que tu es dans le Nord, je repense à notre 18 décembre. Le meilleur Noël en avance de l'histoire.",
+            "signature": "— Tchotchina",
+            "media": "/media/23.jpg",
+            "poster": null,
+            "caption": "À COMPLÉTER : ex. « Notre Noël à nous, 18 décembre ✦ »",
+            "voucher": null,
+            "cachette": null,
+            "todo": [
+                "À COMPLÉTER : ajouter une photo prise le 18 (hôtel, spa ou ouverture du cadeau) entre le 19 et le 22 (/media/23.jpg)"
+            ],
+            "lien": null
+        },
+        {
+            "day": 24,
+            "type": "collector",
+            "kicker": "Édition collector · jeudi 24 décembre",
+            "headline": "Joyeux Noël, ma petite chérie",
+            "text": "Vingt-trois éditions plus tard, voici la une collector de ton Avent. Je ne suis pas à côté de toi ce soir, alors je te fais une promesse pour l'année prochaine. Embrasse toute ta famille pour moi. Joyeux Noël, Biloute ✦",
+            "signature": "— Ton Tchotchina",
+            "media": null,
+            "poster": null,
+            "caption": null,
+            "voucher": {
+                "title": "Notre prochain Noël, ensemble",
+                "details": "Le 24 décembre 2027, toi et moi sous le même sapin. Vichy obligatoire.",
+                "validUntil": "2027-12-24"
+            },
+            "cachette": null,
+            "todo": [],
+            "lien": null
+        }
+    ],
+    "budget": {
+        "total": "≈ 5 €",
+        "detail": {
+            "1": "0 € (un mot + un bon câlin)",
+            "8": "≈ 2 € (Bêtises de Cambrai)",
+            "14": "0 € (carte de presse faite main)",
+            "16": "≈ 2-3 € (barrette nœud)"
+        }
+    },
+    "surnoms": {
+        "lui": [
+            "Le Scrib",
+            "Tchotchina",
+            "Tchotchina cappuccina",
+            "Alexis"
+        ],
+        "elle": [
+            "Marie",
+            "ma petite chérie",
+            "Maria de la pampa",
+            "Biloute"
+        ]
+    }
+}

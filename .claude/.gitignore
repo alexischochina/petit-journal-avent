@@ -1,0 +1,7 @@
+# managed by .fcinq/scripts/install.sh — do not edit manually
+*
+!.gitignore
+!rules/
+!rules/*
+rules/f-*
+!settings.json

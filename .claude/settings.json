@@ -1,0 +1,18 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "extraKnownMarketplaces": {
+    "fcinq": {
+      "source": {
+        "source": "github",
+        "repo": "FCINQ/fcinq-ai-framework"
+      },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "fcinq@fcinq": true
+  }
+}
