@@ -1,0 +1,26 @@
+{
+  "name": "petit-journal-avent",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "node scripts/check-content.mjs && nuxt build && node scripts/check-leaks.mjs",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "test": "node --test \"tests/*.test.ts\"",
+    "check:content": "node scripts/check-content.mjs",
+    "check:leaks": "node scripts/check-leaks.mjs"
+  },
+  "dependencies": {
+    "@nuxt/fonts": "^1.2.2",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.46",
+    "vue-router": "^5.6.0"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}
