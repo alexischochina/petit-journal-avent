@@ -1,0 +1,243 @@
+/* Journal de l'Avent — composants (CSS pur, aucune dépendance JS).
+   Polices Google : Fraunces (titres), DM Sans (texte), Caveat (manuscrit). */
+
+/* ---------- Motifs ---------- */
+.ga-vichy {
+  background-color: var(--creme);
+  background-image:
+    linear-gradient(90deg, var(--vichy-vert) 50%, transparent 50%),
+    linear-gradient(var(--vichy-vert) 50%, transparent 50%);
+  background-size: var(--vichy-size) var(--vichy-size);
+}
+.ga-vichy--rouge {
+  background-image:
+    linear-gradient(90deg, var(--vichy-rouge) 50%, transparent 50%),
+    linear-gradient(var(--vichy-rouge) 50%, transparent 50%);
+}
+.ga-vichy--lg { background-size: var(--vichy-size-lg) var(--vichy-size-lg); }
+.ga-dots {
+  background-color: var(--papier);
+  background-image: radial-gradient(var(--point) 1.2px, transparent 1.4px);
+  background-size: var(--dot-grid) var(--dot-grid);
+  background-position: calc(var(--dot-grid) / 2) calc(var(--dot-grid) / 2);
+}
+.ga-kicker {
+  font-family: var(--font-sans); font-size: 11px; line-height: 14px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+}
+
+/* ---------- Ornements (nœud, gland) ---------- */
+.ga-bow { display: block; width: 44px; height: 30px; }
+.ga-bow .bow-fill { fill: var(--houx); }
+.ga-bow .bow-shade { fill: none; stroke: var(--papier); stroke-opacity: .55; stroke-width: 1.2; stroke-linecap: round; }
+.ga-bow--sapin .bow-fill { fill: var(--sapin); }
+.ga-acorn { display: inline-block; width: 16px; height: 20px; vertical-align: -3px; }
+.ga-acorn .cap { fill: var(--ecorce); }
+.ga-acorn .nut { fill: var(--or); }
+
+/* ---------- En-tête « Le Petit Journal de l'Avent » ---------- */
+.ga-mast { text-align: center; color: var(--encre); }
+.ga-mast__band { height: 14px; border-radius: var(--radius-sm); }
+.ga-mast__meta {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--space-3);
+  padding: var(--space-2) 0; margin-top: var(--space-3);
+  border-top: 1px solid var(--encre); border-bottom: 1px solid var(--ligne);
+  color: var(--encre-douce);
+}
+.ga-mast__bow { margin: var(--space-4) auto calc(var(--space-1) * -1); }
+.ga-mast__title {
+  font-family: var(--font-display); font-weight: 700; font-size: 56px; line-height: .95;
+  letter-spacing: -0.01em; color: var(--sapin); margin: var(--space-2) 0 var(--space-1);
+}
+.ga-mast__sub { font-family: var(--font-main); font-size: 21px; line-height: 24px; font-weight: 500; color: var(--sapin-clair); }
+.ga-mast__rule { margin-top: var(--space-3); border-top: 3px double var(--encre); }
+.ga-mast--compact .ga-mast__title { font-size: 34px; }
+.ga-mast--compact .ga-mast__meta { font-size: 9.5px; letter-spacing: .1em; }
+
+/* ---------- Case du calendrier ---------- */
+.ga-door {
+  --door: 64px;
+  position: relative; width: var(--door); height: var(--door); flex: none;
+  display: grid; place-items: center; padding: 0; border: 0; cursor: pointer;
+  border-radius: var(--radius-md); box-shadow: var(--shadow-door);
+  font: inherit; color: var(--sapin);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.ga-door:hover { transform: translateY(-2px) rotate(-1.5deg); }
+.ga-door:focus-visible { outline: 3px solid var(--sapin); outline-offset: 3px; }
+.ga-door__label {
+  width: 64%; height: 64%; border-radius: var(--radius-pill); background: var(--papier);
+  display: grid; place-items: center;
+  outline: 1.5px dashed var(--sapin-clair); outline-offset: -4px;
+  font-family: var(--font-display); font-style: italic; font-weight: 700;
+  font-size: calc(var(--door) * 0.32); line-height: 1; color: var(--sapin);
+}
+/* fermée : vichy vert */
+.ga-door--locked { background-color: var(--creme); background-image:
+  linear-gradient(90deg, var(--vichy-vert) 50%, transparent 50%),
+  linear-gradient(var(--vichy-vert) 50%, transparent 50%);
+  background-size: var(--vichy-size) var(--vichy-size); }
+/* aujourd'hui : vichy rouge + nœud + halo */
+.ga-door--today { background-color: var(--creme); background-image:
+  linear-gradient(90deg, var(--vichy-rouge) 50%, transparent 50%),
+  linear-gradient(var(--vichy-rouge) 50%, transparent 50%);
+  background-size: var(--vichy-size) var(--vichy-size);
+  animation: ga-halo 2.4s ease-in-out infinite; }
+.ga-door--today .ga-door__label { color: var(--houx); outline-color: var(--houx); }
+.ga-door--today .ga-bow { position: absolute; top: calc(var(--door) * -0.28); left: 50%; transform: translateX(-50%); width: calc(var(--door) * .62); height: auto; }
+@keyframes ga-halo { 0%,100% { box-shadow: var(--shadow-door), 0 0 0 0 rgba(179,38,30,.35); } 50% { box-shadow: var(--shadow-door), 0 0 0 8px rgba(179,38,30,0); } }
+/* ouverte : le sapin se remplit de vert */
+.ga-door--open { background: var(--sapin); box-shadow: inset 0 0 0 2px var(--sapin-clair); }
+.ga-door--open .ga-door__label { background: transparent; outline: none; color: var(--or); }
+.ga-door--open::after {
+  content: "✓"; position: absolute; right: 5px; bottom: 3px;
+  font: 700 11px/1 var(--font-sans); color: var(--mousse);
+}
+/* l'étoile du 24 */
+.ga-door--star {
+  --door: 92px; background: var(--or); box-shadow: none; border-radius: 0;
+  clip-path: polygon(50% 0%, 61.8% 35.4%, 97.6% 34.5%, 69% 56.5%, 79.4% 91%, 50% 70%, 20.6% 91%, 31% 56.5%, 2.4% 34.5%, 38.2% 35.4%);
+}
+.ga-door--star .ga-door__label { width: 40%; height: 40%; margin-top: 10%; font-size: calc(var(--door) * .24); outline: none; background: var(--papier); }
+/* cadeaux au pied du sapin */
+.ga-door--gift {
+  background-color: var(--sapin-clair);
+  background-image: linear-gradient(90deg, transparent 42%, var(--houx) 42%, var(--houx) 58%, transparent 58%),
+                    linear-gradient(transparent 42%, var(--houx) 42%, var(--houx) 58%, transparent 58%);
+}
+.ga-door--gift .ga-door__label { width: 52%; height: 52%; outline: none; box-shadow: 0 0 0 2px var(--houx); font-size: calc(var(--door) * .26); }
+.ga-door--gift .ga-bow { position: absolute; top: calc(var(--door) * -0.26); left: 50%; transform: translateX(-50%); width: calc(var(--door) * .56); height: auto; }
+
+/* ---------- Le sapin (grille des 24 cases) ---------- */
+.ga-sapin { --cell: 64px; --gap: var(--space-3); display: flex; flex-direction: column; align-items: center; gap: var(--gap); }
+.ga-sapin .ga-door { --door: var(--cell); }
+.ga-sapin .ga-door--star { --door: calc(var(--cell) * 1.45); }
+.ga-sapin__row { display: flex; gap: var(--gap); justify-content: center; }
+.ga-sapin__star { margin-bottom: calc(var(--gap) * -0.5); }
+.ga-sapin__trunk { width: calc(var(--cell) * .9); height: calc(var(--cell) * .45); background: var(--ecorce); border-radius: 0 0 var(--radius-sm) var(--radius-sm); margin-top: calc(var(--gap) * -1); }
+.ga-sapin__gifts { display: flex; gap: calc(var(--gap) * 2.2); margin-top: calc(var(--gap) * 1.2); }
+.ga-sapin--mobile { --cell: 46px; --gap: var(--space-2); }
+.ga-sapin--mobile .ga-door { --vichy-size: 12px; }
+
+/* ---------- Toast « pas encore » ---------- */
+.ga-toast {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius-pill);
+  background: var(--sapin); color: var(--creme); box-shadow: var(--shadow-page);
+  font: 500 14px/20px var(--font-sans);
+}
+.ga-toast strong { font-family: var(--font-main); font-size: 21px; font-weight: 700; color: var(--or); }
+
+/* ---------- Page de journal (contenu d'une case) ---------- */
+.ga-page {
+  position: relative; max-width: 420px; padding: var(--space-8) var(--space-6) var(--space-6);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-page); color: var(--encre);
+}
+.ga-washi {
+  position: absolute; width: 112px; height: 26px; top: -12px; left: 50%;
+  transform: translateX(-50%) rotate(-3deg); opacity: .9; border-radius: 2px;
+  background-color: var(--creme);
+  background-image: linear-gradient(90deg, var(--vichy-vert) 50%, transparent 50%), linear-gradient(var(--vichy-vert) 50%, transparent 50%);
+  background-size: 10px 10px;
+  -webkit-mask: linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent 0) ;
+          mask: linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent 0);
+}
+.ga-washi--rouge { background-image: linear-gradient(90deg, var(--vichy-rouge) 50%, transparent 50%), linear-gradient(var(--vichy-rouge) 50%, transparent 50%); }
+.ga-stamp {
+  position: absolute; top: var(--space-4); right: var(--space-4); width: 64px; height: 64px;
+  border-radius: var(--radius-pill); border: 2px solid var(--houx); outline: 1px solid var(--houx); outline-offset: 2px;
+  display: grid; place-content: center; text-align: center; transform: rotate(-9deg); color: var(--houx);
+}
+.ga-stamp b { display: block; font: italic 700 24px/1 var(--font-display); }
+.ga-stamp span { font: 700 9px/12px var(--font-sans); letter-spacing: .14em; text-transform: uppercase; }
+.ga-page__kicker { color: var(--houx); }
+.ga-page__headline { font: 600 30px/1.1 var(--font-display); color: var(--sapin); margin: var(--space-2) 90px var(--space-4) 0; }
+.ga-page__foot {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  margin-top: var(--space-6); padding-top: var(--space-3); border-top: 1px solid var(--ligne);
+}
+.ga-page__bye { font: 500 21px/24px var(--font-main); color: var(--sapin-clair); }
+.ga-btn {
+  display: inline-flex; align-items: center; gap: var(--space-2); border: 0; cursor: pointer;
+  padding: 10px 18px; border-radius: var(--radius-pill); background: var(--sapin); color: var(--creme);
+  font: 700 14px/20px var(--font-sans);
+}
+.ga-btn--ghost { background: transparent; color: var(--sapin); box-shadow: inset 0 0 0 1.5px var(--sapin); }
+
+/* ---------- Mot d'amour ---------- */
+.ga-note { font: 500 28px/34px var(--font-main); color: var(--encre); }
+.ga-note__sign { margin-top: var(--space-3); text-align: right; font: 700 24px/28px var(--font-main); color: var(--sapin); }
+
+/* ---------- Polaroid (photo / vidéo) ---------- */
+.ga-polaroid {
+  position: relative; background: var(--papier); padding: 12px 12px 0; border-radius: 3px;
+  box-shadow: var(--shadow-page); transform: rotate(-2deg); max-width: 300px; margin: var(--space-2) auto 0;
+}
+.ga-polaroid__img {
+  aspect-ratio: 4 / 5; border-radius: 2px; overflow: hidden; display: grid; place-items: center;
+  background: linear-gradient(160deg, var(--mousse), var(--sapin-clair)); color: var(--papier);
+}
+.ga-polaroid__img img, .ga-polaroid__img video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ga-polaroid__cap { padding: var(--space-2) var(--space-1) var(--space-3); text-align: center; font: 500 22px/26px var(--font-main); color: var(--encre); }
+.ga-polaroid .ga-washi { width: 84px; top: -10px; }
+.ga-play {
+  width: 56px; height: 56px; border-radius: var(--radius-pill); background: var(--papier); color: var(--sapin);
+  display: grid; place-items: center; box-shadow: var(--shadow-door);
+}
+
+/* ---------- Bon pour / Défi ---------- */
+.ga-ticket {
+  display: grid; grid-template-columns: 64px 1fr; max-width: 380px; border-radius: var(--radius-md);
+  background: var(--papier); box-shadow: var(--shadow-page); overflow: hidden; position: relative;
+  -webkit-mask: radial-gradient(circle 9px at 64px 0, transparent 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle 9px at 64px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle 9px at 64px 0, transparent 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle 9px at 64px 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+}
+.ga-ticket__stub {
+  display: grid; place-items: center; border-right: 2px dashed var(--ligne);
+  background-color: var(--creme);
+  background-image: linear-gradient(90deg, var(--vichy-vert) 50%, transparent 50%), linear-gradient(var(--vichy-vert) 50%, transparent 50%);
+  background-size: 12px 12px;
+}
+.ga-ticket__stub span {
+  writing-mode: vertical-rl; transform: rotate(180deg); background: var(--papier); color: var(--sapin);
+  padding: 10px 4px; border-radius: var(--radius-sm); font: 700 12px/14px var(--font-sans); letter-spacing: .2em;
+}
+.ga-ticket__body { padding: var(--space-4) var(--space-4) var(--space-4) var(--space-6); }
+.ga-ticket__kicker { color: var(--sapin-clair); }
+.ga-ticket__title { font: 600 22px/1.2 var(--font-display); color: var(--sapin); margin: var(--space-1) 0 var(--space-2); }
+.ga-ticket__meta { font: 500 13px/18px var(--font-sans); color: var(--encre-douce); margin-bottom: var(--space-3); }
+.ga-ticket--defi .ga-ticket__stub { background-image: linear-gradient(90deg, var(--vichy-rouge) 50%, transparent 50%), linear-gradient(var(--vichy-rouge) 50%, transparent 50%); }
+.ga-ticket--defi .ga-ticket__stub span { color: var(--houx); }
+.ga-ticket--defi .ga-ticket__kicker { color: var(--houx); }
+.ga-ticket--used { opacity: .55; }
+.ga-ticket--used .ga-ticket__body::after {
+  content: "Utilisé ✦"; position: absolute; right: 18px; top: 18px; transform: rotate(8deg);
+  border: 2px solid var(--houx); color: var(--houx); border-radius: var(--radius-sm); padding: 2px 8px;
+  font: 700 12px/16px var(--font-sans); letter-spacing: .12em; text-transform: uppercase;
+}
+
+/* ---------- Voile (modale) ---------- */
+.ga-veil { background: var(--voile); display: grid; place-items: center; padding: var(--space-4); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ga-door, .ga-door--today { animation: none; transition: none; }
+}
+
+/* ---------- Stickers de journaling (cerises, citron, orchidée) ---------- */
+.ga-sticker { display: inline-block; width: 44px; height: 44px; filter: drop-shadow(0 2px 2px rgba(31, 42, 34, .18)); }
+.ga-sticker * { paint-order: stroke; stroke: var(--papier); stroke-width: 3px; stroke-linejoin: round; }
+.ga-sticker .shine { stroke: none; fill: var(--papier); opacity: .7; }
+.ga-sticker .stem { fill: none; stroke: var(--sapin-clair); stroke-width: 2px; paint-order: normal; stroke-linecap: round; }
+.ga-sticker .leaf { fill: var(--sapin-clair); }
+.ga-sticker .cherry { fill: var(--cerise); }
+.ga-sticker .lemon { fill: var(--citron); }
+.ga-sticker .petal { fill: var(--orchidee); }
+.ga-sticker .lip { fill: var(--orchidee-coeur); }
+.ga-sticker .core { fill: var(--citron); stroke: none; }
+.ga-sticker--abs { position: absolute; }
+.ga-mast--compact .ga-mast__bow { display: none; }
+.ga-mast--compact .ga-mast__title { margin-top: var(--space-4); }
+.ga-mast--compact .ga-mast__sub { font-size: 18px; }
+.ga-mast--compact .ga-mast__sub .ga-sticker { width: 22px !important; height: 22px !important; }
