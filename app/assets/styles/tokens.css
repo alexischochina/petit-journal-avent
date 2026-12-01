@@ -1,0 +1,47 @@
+:root {
+    --creme: #fbf5ea;
+    --creme-deep: #f3e8d3;
+    --papier: #fffdf8;
+    --ligne: #e2d5bd;
+    --point: #d9cbb0;
+    --encre: #1f2a22;
+    --encre-douce: #5b6257;
+    --sapin: #1f4d34;
+    --sapin-clair: #3f7a52;
+    --mousse: #dfe9dc;
+    --vichy-vert: rgba(63, 122, 82, 0.40);
+    --vichy-rouge: rgba(179, 38, 30, 0.36);
+    --houx: #b3261e;
+    --or: #c9a24a;
+    --or-fonce: #8a6a1f;
+    --ecorce: #6b4a2e;
+    --cerise: var(--houx);
+    --citron: #f2d36b;
+    --orchidee: #e9b4d0;
+    --orchidee-coeur: #a8457c;
+    --voile: rgba(23, 46, 32, 0.62);
+
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+    --font-main: "Caveat", "Bradley Hand", cursive;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-pill: 999px;
+
+    --shadow-door: 0 2px 0 #e2d5bd, 0 6px 14px rgba(31, 77, 52, 0.14);
+    --shadow-page: 0 1px 0 #e2d5bd, 0 18px 40px rgba(23, 46, 32, 0.22);
+
+    --vichy-size: 18px;
+    --vichy-size-lg: 28px;
+    --dot-grid: 20px;
+}

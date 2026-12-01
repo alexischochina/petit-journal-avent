@@ -1,0 +1,108 @@
+// Transcrit de tokens.json du design system (1rem = 10px), puis les variantes des maquettes.
+// Injecté dans chaque feuille via `additionalData` : ne contient que des mixins.
+
+@mixin masthead() {
+    font: 700 5.6rem/.95 var(--font-display);
+    letter-spacing: -.01em;
+}
+
+@mixin headline() {
+    font: 600 3.2rem/1.1 var(--font-display);
+}
+
+@mixin title() {
+    font: 600 2.2rem/1.2 var(--font-display);
+}
+
+@mixin door-number() {
+    font: italic 700 3.4rem/1 var(--font-display);
+}
+
+@mixin kicker() {
+    font: 700 1.1rem/1.4rem var(--font-sans);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+@mixin body() {
+    font: 400 1.6rem/2.4rem var(--font-sans);
+}
+
+@mixin small() {
+    font: 500 1.3rem/1.8rem var(--font-sans);
+}
+
+@mixin note() {
+    font: 500 2.8rem/3.2rem var(--font-main);
+}
+
+@mixin note-sm() {
+    font: 500 2.1rem/2.4rem var(--font-main);
+}
+
+// Titre de la carte « À la une »
+@mixin headline-sm() {
+    font: 600 2.8rem/1.1 var(--font-display);
+}
+
+// Titre d'une page de journal ouverte (desktop large)
+@mixin headline-lg() {
+    font: 600 3.4rem/1.1 var(--font-display);
+}
+
+// Titre d'une page de journal ouverte (mobile)
+@mixin headline-mobile() {
+    font: 600 2.6rem/1.1 var(--font-display);
+}
+
+// Texte d'accompagnement de « À la une »
+@mixin body-sm() {
+    font: 400 1.5rem/2.2rem var(--font-sans);
+}
+
+// Titre d'une entrée du carnet
+@mixin entry() {
+    font: 500 1.4rem/1.8rem var(--font-sans);
+}
+
+// Numéro rond du carnet
+@mixin entry-number() {
+    font: italic 700 1.4rem/1 var(--font-display);
+}
+
+// Étiquette manuscrite du carnet (Mot, Bon…)
+@mixin note-xs() {
+    font: 500 1.8rem/1.8rem var(--font-main);
+}
+
+// Grand chiffre du compte à rebours
+@mixin countdown() {
+    font: italic 700 4.4rem/1 var(--font-display);
+}
+
+// Texte manuscrit du compte à rebours
+@mixin countdown-text() {
+    font: 500 2.2rem/2.4rem var(--font-main);
+}
+
+// Bandeau d'aperçu et mentions discrètes
+@mixin caption() {
+    font: 500 1.2rem/1.6rem var(--font-sans);
+    letter-spacing: .04em;
+}
+
+// En-tête compact sous 600 px (Masthead--compact)
+@mixin masthead-compact() {
+    font: 700 3.4rem/.95 var(--font-display);
+    letter-spacing: -.01em;
+}
+
+@mixin kicker-compact() {
+    font: 700 .95rem/1.4rem var(--font-sans);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+@mixin note-compact() {
+    font: 500 1.8rem/2.4rem var(--font-main);
+}
