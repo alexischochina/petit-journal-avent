@@ -106,3 +106,26 @@
 @mixin note-compact() {
     font: 500 1.8rem/2.4rem var(--font-main);
 }
+
+// Titre de la une collector (case 24), puis ses tailles tablette et mobile
+@mixin masthead-collector() {
+    font: 700 5rem/1 var(--font-display);
+}
+
+@mixin masthead-collector-tablet() {
+    font: 700 3.8rem/1 var(--font-display);
+}
+
+@mixin masthead-collector-mobile() {
+    font: 700 3rem/1 var(--font-display);
+}
+
+// Titre d'une édition dans le sommaire de la une collector
+@mixin edition-title() {
+    font: 600 1.7rem/1.2 var(--font-display);
+}
+
+// Puce ✦ d'une liste de case
+@mixin list-mark() {
+    font: 700 1.8rem/1 var(--font-display);
+}

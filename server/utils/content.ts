@@ -3,7 +3,7 @@
  * aperçu, tout champ visible encore « À COMPLÉTER » remplacé par null, et la photo seulement si son
  * fichier existe. Fonctions pures : le fichier de contenu et la liste des photos sont passés en paramètre.
  */
-import type {CalendarSummary, DoorType, PublicDay} from '../../shared/types/journal.ts'
+import type {CalendarSummary, DoorType, EditionSummary, PublicDay} from '../../shared/types/journal.ts'
 import {
     countdown,
     dodosLabel,
@@ -32,6 +32,7 @@ export interface DayEntry {
     caption: string | null
     voucher: {title: string | null, details: string | null, validUntil: string | null} | null
     cachette: {indice: string | null, cadeau: string | null} | null
+    liste?: {titre: string | null, items: string[]} | null
     lien?: string | null
     todo: string[]
 }
@@ -49,6 +50,8 @@ export interface PublicDayOptions {
     preview: boolean
     slug: string
     mediaKeys: ReadonlySet<string>
+    /** Sommaire joint aux seules cases `collector` (voir `editionsBefore`). */
+    editions?: EditionSummary[]
 }
 
 export function isIncomplete(value: unknown): boolean {
@@ -76,6 +79,8 @@ export function visibleFields(entry: DayEntry): Array<[string, string | null]> {
         ['voucher.details', entry.voucher?.details ?? null],
         ['voucher.validUntil', entry.voucher?.validUntil ?? null],
         ['cachette.indice', entry.cachette?.indice ?? null],
+        ['liste.titre', entry.liste?.titre ?? null],
+        ...(entry.liste?.items ?? []).map((item, index): [string, string] => [`liste.items.${index}`, item]),
     ]
 }
 
@@ -89,6 +94,7 @@ export function publicDay(entry: DayEntry, options: PublicDayOptions): PublicDay
     const key = mediaKey(entry)
     const voucherTitle = clean(entry.voucher?.title)
     const indice = clean(entry.cachette?.indice)
+    const items = (entry.liste?.items ?? []).map(clean).filter((item): item is string => item !== null)
     const day: PublicDay = {
         day: entry.day,
         type: entry.type,
@@ -102,12 +108,26 @@ export function publicDay(entry: DayEntry, options: PublicDayOptions): PublicDay
             ? {title: voucherTitle, details: clean(entry.voucher?.details), validUntil: clean(entry.voucher?.validUntil)}
             : null,
         cachette: indice ? {indice} : null,
+        liste: items.length ? {titre: clean(entry.liste?.titre), items} : null,
         lien: cleanLink(entry.lien),
+    }
+    if (entry.type === 'collector') {
+        day.editions = options.editions ?? []
     }
     if (options.preview) {
         day.todo = [...entry.todo]
     }
     return day
+}
+
+const toEditionSummary = (entry: DayEntry): EditionSummary => ({day: entry.day, type: entry.type, headline: clean(entry.headline)})
+
+/** Éditions antérieures à une case, dans l'ordre, pour le sommaire de la une collector. */
+export function editionsBefore(file: DaysFile, door: number): EditionSummary[] {
+    return file.days
+        .filter(entry => entry.day < door)
+        .sort((a, b) => a.day - b.day)
+        .map(toEditionSummary)
 }
 
 /** Résumé pour la page : la date effective et, pour les seules cases déjà ouvrables, leur type et leur titre. */
@@ -121,7 +141,7 @@ export function calendarSummary(file: DaysFile, today: PlainDate, preview: boole
         editions: file.days
             .filter(entry => unlocked.includes(entry.day))
             .sort((a, b) => a.day - b.day)
-            .map(entry => ({day: entry.day, type: entry.type, headline: clean(entry.headline)})),
+            .map(toEditionSummary),
         dodos: dodosLabel(today, file.annee),
         countdown: countdown(today, file.annee),
         destinataire: file.destinataire,

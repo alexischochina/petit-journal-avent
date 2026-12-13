@@ -18,7 +18,10 @@ export interface PublicDay {
     caption: string | null
     voucher: Voucher | null
     cachette: {indice: string} | null
+    liste: {titre: string | null, items: string[]} | null
     lien: string | null
+    /** Case `collector` seulement : les éditions qui la précèdent, pour le sommaire de la une. */
+    editions?: EditionSummary[]
     todo?: string[]
 }
 

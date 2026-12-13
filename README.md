@@ -28,7 +28,7 @@ La page est servie sur `http://localhost:3000/marie-<NUXT_SECRET_SLUG>`. Toute a
 
 ## Contenu
 
-- `content/days.json` : les 24 cases. Types : `note`, `photo`, `bon`, `defi`, `cachette`, `indice`, `collector` (`video` n'est pas pris en charge).
+- `content/days.json` : les 24 cases. Types : `note`, `photo`, `bon`, `defi`, `cachette`, `indice`, `collector` (`video` n'est pas pris en charge). La case `collector` (24) affiche en plus le sommaire des éditions précédentes. Champ optionnel `liste` (`{titre, items}`) : une liste sur feuille de cahier sous le texte (case 14).
 - `content/media/` : les photos, servies par `/api/<slug>/media/<n>` seulement une fois la case ouverte. Jamais dans `public/`.
 - `todo` et `cachette.cadeau` ne partent jamais au navigateur ; un champ visible qui contient encore « À COMPLÉTER » est masqué.
 
@@ -55,5 +55,4 @@ Vercel, intégration Git : `main` part en production à chaque merge. Région `f
 
 ## Reste à faire
 
-- Case 24 : la « une collector » qui reprend les 23 éditions (avant le 23).
 - Vignette de partage du lien dans Messages (`og:image`).

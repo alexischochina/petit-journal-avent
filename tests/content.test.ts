@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {describe, test} from 'node:test'
-import {calendarSummary, INCOMPLETE_MARKER, publicDay, visibleFields, type DayEntry, type DaysFile} from '../server/utils/content.ts'
+import {calendarSummary, editionsBefore, INCOMPLETE_MARKER, publicDay, visibleFields, type DayEntry, type DaysFile} from '../server/utils/content.ts'
 
 const file = JSON.parse(readFileSync(new URL('../content/days.json', import.meta.url), 'utf8')) as DaysFile
 const entry = (day: number): DayEntry => file.days.find(item => item.day === day)!
@@ -52,8 +52,31 @@ describe('cases incomplètes servies dégradées', () => {
         assert.equal(publicDay(entry(18), options).text, null)
     })
 
+    test('liste : items et titre « À COMPLÉTER » retirés, liste vide servie à null', () => {
+        const base = entry(14)
+        const liste = {titre: INCOMPLETE_MARKER, items: ['Ton sourire', `${INCOMPLETE_MARKER} : un trait`]}
+        assert.deepEqual(publicDay({...base, liste}, options).liste, {titre: null, items: ['Ton sourire']})
+        assert.equal(publicDay({...base, liste: {titre: 'Titre', items: [INCOMPLETE_MARKER]}}, options).liste, null)
+        assert.equal(publicDay(entry(9), options).liste, null)
+    })
+
     test('photo présente : URL de la route média', () => {
         assert.equal(publicDay(entry(7), options).media, '/api/marie-test/media/7')
+    })
+})
+
+describe('une collector', () => {
+    test('les 23 éditions précédentes, dans l\'ordre, sans texte ni cadeau', () => {
+        const editions = editionsBefore(file, 24)
+        assert.deepEqual(editions.map(item => item.day), Array.from({length: 23}, (_, index) => index + 1))
+        assert.deepEqual(Object.keys(editions[0]!), ['day', 'type', 'headline'])
+        assert.equal(editions[13]!.headline, entry(14).headline)
+    })
+
+    test('sommaire joint à la seule case collector', () => {
+        const editions = editionsBefore(file, 24)
+        assert.equal(publicDay(entry(24), {...options, editions}).editions, editions)
+        assert.equal('editions' in publicDay(entry(14), {...options, editions}), false)
     })
 })
 

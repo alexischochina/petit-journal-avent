@@ -7,6 +7,7 @@ const emit = defineEmits<{closed: [doors: number[]]}>()
 const titleId = useId()
 const dialog = ref<HTMLDialogElement>()
 const heading = ref<HTMLElement>()
+const collector = ref<{$el: HTMLElement}>()
 const day = ref<PublicDay | null>(null)
 const photoSize = ref<{width: number, height: number} | null>(null)
 const failed = ref(false)
@@ -16,6 +17,7 @@ let trigger: HTMLElement | null = null
 const stamp = computed(() => String(day.value?.day ?? '').padStart(2, '0'))
 const headline = computed(() => day.value?.headline ?? `Édition du ${day.value?.day} décembre`)
 const bye = computed(() => (props.todayDoor === null || props.todayDoor === 24 ? 'Joyeux Noël ✦' : 'À demain, même heure ✦'))
+const isCollector = computed(() => Boolean(day.value?.editions?.length))
 const portrait = computed(() => Boolean(photoSize.value && photoSize.value.height > photoSize.value.width))
 const previousDoor = computed(() => {
     const current = day.value?.day ?? 0
@@ -27,7 +29,9 @@ const text = computed(() => {
     if (!current || current.text) {
         return current?.text ?? null
     }
-    return current.voucher || current.cachette || current.media ? null : 'Cette édition est encore sous presse ✦'
+    return current.voucher || current.cachette || current.media || current.liste || isCollector.value
+        ? null
+        : 'Cette édition est encore sous presse ✦'
 })
 
 // L'image passe par la route média, qui revérifie la date : on lui transmet les paramètres d'aperçu.
@@ -66,12 +70,17 @@ async function prepare(door: number) {
     }
 }
 
-/** Ouvre la modale sur la case chargée et focalise son titre ; `from` retrouvera le focus à la fermeture. */
+// Le sommaire de la case collector précède le titre : le focus part du haut pour qu'il soit lu.
+function startElement(): HTMLElement | undefined {
+    return collector.value?.$el ?? heading.value
+}
+
+/** Ouvre la modale sur la case chargée et focalise son début ; `from` retrouvera le focus à la fermeture. */
 async function show(from: HTMLElement | null) {
     trigger = from
     dialog.value?.showModal()
     await nextTick()
-    heading.value?.focus()
+    startElement()?.focus()
 }
 
 // « Case précédente » peut disparaître sur la case 1 : le focus va au nouveau titre, jamais sur body.
@@ -79,7 +88,7 @@ async function goTo(door: number) {
     await prepare(door)
     await nextTick()
     dialog.value?.scrollTo({top: 0})
-    heading.value?.focus()
+    startElement()?.focus()
 }
 
 function close() {
@@ -106,7 +115,7 @@ function onKeydown(event: KeyboardEvent) {
         return
     }
     const active = document.activeElement
-    if (event.shiftKey && (active === first || active === heading.value)) {
+    if (event.shiftKey && (active === first || active === startElement())) {
         event.preventDefault()
         last.focus()
     } else if (!event.shiftKey && active === last) {
@@ -126,11 +135,19 @@ defineExpose({prepare, show})
 
 <template>
     <dialog ref="dialog" class="journal-page" :aria-labelledby="titleId" @close="onClose" @click="onBackdropClick" @keydown="onKeydown">
-        <article v-if="day" class="sheet ga-page ga-dots" :class="{'-wide': mediaSrc}">
+        <article v-if="day" class="sheet ga-page ga-dots" :class="{'-wide': mediaSrc || isCollector}">
             <span class="ga-washi" :class="{'ga-washi--rouge': day.day === todayDoor}" aria-hidden="true" />
             <OrnOrchidee class="sticker ga-sticker--abs" />
             <p class="ga-stamp" aria-hidden="true"><b>{{ stamp }}</b><span>déc</span></p>
 
+            <RevealCollector
+                v-if="isCollector && day.editions"
+                ref="collector"
+                class="collector"
+                tabindex="-1"
+                :door="day.day"
+                :editions="day.editions"
+            />
             <div class="content" :class="{'-photo': mediaSrc}">
                 <div class="head">
                     <p v-if="day.kicker" class="ga-page__kicker ga-kicker">{{ day.kicker }}</p>
@@ -145,7 +162,9 @@ defineExpose({prepare, show})
                     :caption="day.caption"
                     :alt="`Photo : ${headline}`"
                 />
-                <RevealNote class="note" :text="text" :signature="day.signature" />
+                <RevealNote class="note" :text="text" :signature="day.signature">
+                    <RevealList v-if="day.liste" class="list" :titre="day.liste.titre" :items="day.liste.items" />
+                </RevealNote>
             </div>
 
             <RevealCachette v-if="day.cachette" class="block" :indice="day.cachette.indice" />
@@ -226,7 +245,17 @@ defineExpose({prepare, show})
             transform: rotate(-12deg);
         }
 
+        > .collector {
+            margin-bottom: var(--space-6);
+        }
+
         > .content {
+            > .note {
+                > .list {
+                    margin: var(--space-6) 0 var(--space-4);
+                }
+            }
+
             &.-photo {
                 display: grid;
                 grid-template-areas:
@@ -330,6 +359,14 @@ defineExpose({prepare, show})
 
         > .sheet {
             padding: 3rem 1.8rem 1.8rem;
+
+            > .sticker {
+                top: -1.8rem;
+                bottom: auto;
+                left: -1rem;
+                width: 4.4rem;
+                height: 4.4rem;
+            }
 
             > .ga-stamp {
                 width: 5.6rem;
