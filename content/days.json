@@ -1,5 +1,5 @@
 {
-    "_lisezmoi": "Contenu des 24 cases. Tout ce qui contient « À COMPLÉTER » est à remplacer par Alexis ; la liste 'todo' de chaque case dit quoi fournir. Budget total : 5 € maximum (seules les cachettes 8 et 16 coûtent quelque chose). Calendrier réel : 18/12 = 1 an + notre Noël (hôtel-spa, peluche offerte le soir) ; 19-20 = parents d'Alexis à l'appart, grands-parents de Marie le 20 ; 21 au matin = Marie part dans le Nord, Alexis à Troyes : du 21 au 24, rien qui demande sa présence. Types : note, photo, video, bon, defi, cachette (petit cadeau physique caché), indice, collector (case 24 : une de journal qui récapitule les 23 éditions, puis texte + bon). Les médias vont dans /public/media/.",
+    "_lisezmoi": "Contenu des 24 cases. Tout ce qui contient « À COMPLÉTER » est à remplacer par Alexis ; la liste 'todo' de chaque case dit quoi fournir. Budget total : ≈ 2 € (seule la cachette 8 coûte quelque chose). Calendrier réel : 18/12 = 1 an + notre Noël (hôtel-spa, peluche offerte le soir) ; 19-20 = parents d'Alexis à l'appart, grands-parents de Marie le 20 ; 21 au matin = Marie part dans le Nord, Alexis à Troyes : du 21 au 24, rien qui demande sa présence. Types : note, photo, video, bon, defi, cachette (petit cadeau physique caché), indice, collector (case 24 : une de journal qui récapitule les 23 éditions, puis texte + bon). Champ optionnel liste (toute case) : { titre, items }, une liste affichée sur une feuille de cahier sous le texte (case 14). Les médias vont dans content/media/.",
     "destinataire": "Marie",
     "expediteur": "Alexis",
     "annee": 2026,
@@ -22,6 +22,7 @@
                 "validUntil": "2026-12-31"
             },
             "cachette": null,
+            "liste": null,
             "todo": [],
             "lien": null
         },
@@ -37,6 +38,7 @@
             "caption": "Aubervilliers, 26 janvier 2026 ✦",
             "voucher": null,
             "cachette": null,
+            "liste": null,
             "todo": [],
             "lien": null
         },
@@ -56,6 +58,7 @@
                 "validUntil": "2027-01-31"
             },
             "cachette": null,
+            "liste": null,
             "todo": [],
             "lien": null
         },
@@ -75,6 +78,7 @@
                 "validUntil": "2026-12-31"
             },
             "cachette": null,
+            "liste": null,
             "todo": [],
             "lien": null
         },
@@ -94,6 +98,7 @@
                 "validUntil": "2026-12-24"
             },
             "cachette": null,
+            "liste": null,
             "todo": [],
             "lien": null
         },
@@ -113,6 +118,7 @@
                 "validUntil": "2027-01-31"
             },
             "cachette": null,
+            "liste": null,
             "todo": [],
             "lien": null
         },
@@ -128,6 +134,7 @@
             "caption": "Notre premier date en couple ✦",
             "voucher": null,
             "cachette": null,
+            "liste": null,
             "todo": [],
             "lien": null
         },
@@ -146,6 +153,7 @@
                 "indice": "Regarde sous le sapin",
                 "cadeau": "Un petit sachet de Bêtises de Cambrai"
             },
+            "liste": null,
             "todo": [
                 "À COMPLÉTER : acheter les Bêtises de Cambrai (rayon confiserie, ≈ 2 €) et les poser sous le sapin le 7 au soir"
             ],
@@ -163,6 +171,7 @@
             "caption": null,
             "voucher": null,
             "cachette": null,
+            "liste": null,
             "todo": [],
             "lien": null
         },
@@ -182,6 +191,7 @@
                 "validUntil": "2027-01-31"
             },
             "cachette": null,
+            "liste": null,
             "todo": [],
             "lien": null
         },
@@ -201,6 +211,7 @@
                 "validUntil": "2027-01-31"
             },
             "cachette": null,
+            "liste": null,
             "todo": [],
             "lien": null
         },
@@ -220,6 +231,7 @@
                 "validUntil": "2026-12-24"
             },
             "cachette": null,
+            "liste": null,
             "todo": [],
             "lien": null
         },
@@ -235,27 +247,38 @@
             "caption": "Dordogne, 14 août 2026 ✦",
             "voucher": null,
             "cachette": null,
+            "liste": null,
             "todo": [],
             "lien": null
         },
         {
             "day": 14,
-            "type": "cachette",
-            "kicker": "Édition du 14 décembre · accréditation",
-            "headline": "Ta carte de presse officielle",
-            "text": "La rédaction (enfin, Le Scrib) t'a nommée rédactrice en chef du Petit Journal de l'Avent. Ton accréditation t'attend pour de vrai.",
+            "type": "note",
+            "kicker": "Édition du 14 décembre · palmarès",
+            "headline": "Les 10 choses que je préfère chez toi",
+            "text": "La rédaction a enquêté pendant un an, très sérieusement. Voici le palmarès officiel. Classement sans ordre : impossible de départager.",
             "signature": "— Le Scrib",
             "media": null,
             "poster": null,
             "caption": null,
             "voucher": null,
-            "cachette": {
-                "indice": "Regarde sur le frigo",
-                "cadeau": "Une « carte de presse » faite main (0 €) : format carte bancaire, imprimée ou dessinée sur du papier épais. « Le Petit Journal de l'Avent · Carte de presse · Marie Zeggaï, rédactrice en chef · Accès illimité aux 24 éditions · Valable jusqu'au 24/12/2026 », une photo d'elle, ta signature."
+            "cachette": null,
+            "liste": {
+                "titre": "Palmarès officiel",
+                "items": [
+                    "Ton sourire",
+                    "Ton corps",
+                    "Ton accent",
+                    "Tes pas de danse",
+                    "Ton sens de l'humour",
+                    "Tes bisous",
+                    "Tes petits gestes d'affection au quotidien",
+                    "Tes papouilles",
+                    "Ton style",
+                    "Ta créativité"
+                ]
             },
-            "todo": [
-                "À COMPLÉTER : fabriquer la carte avant le 14 (imprimante ou feutres + carton) et l'aimanter sur le frigo le 13 au soir"
-            ],
+            "todo": [],
             "lien": null
         },
         {
@@ -274,6 +297,7 @@
                 "validUntil": "2027-01-31"
             },
             "cachette": null,
+            "liste": null,
             "todo": [
                 "À COMPLÉTER : une serre ou un jardin botanique gratuit près de chez vous (ex. la serre du Jardin des Plantes à Lille)"
             ],
@@ -282,20 +306,21 @@
         {
             "day": 16,
             "type": "cachette",
-            "kicker": "Édition du 16 décembre · chasse au trésor",
-            "headline": "Deuxième colis à la rédaction",
-            "text": "Encore un. Lève-toi, c'est pour de vrai.",
-            "signature": "— Alexis",
+            "kicker": "Édition du 16 décembre · accréditation",
+            "headline": "Ta carte de presse officielle",
+            "text": "La rédaction (enfin, Le Scrib) t'a nommée rédactrice en chef du Petit Journal de l'Avent. Ton accréditation t'attend pour de vrai.",
+            "signature": "— Le Scrib",
             "media": null,
             "poster": null,
             "caption": null,
             "voucher": null,
             "cachette": {
-                "indice": "Regarde sur mon bureau",
-                "cadeau": "Une barrette nœud"
+                "indice": "Regarde sur le frigo",
+                "cadeau": "Une « carte de presse » faite main (0 €) : format carte bancaire, imprimée ou dessinée sur du papier épais. « Le Petit Journal de l'Avent · Carte de presse · Marie Zeggaï, rédactrice en chef · Accès illimité aux 24 éditions · Valable jusqu'au 24/12/2026 », une photo d'elle, ta signature."
             },
+            "liste": null,
             "todo": [
-                "À COMPLÉTER : acheter la barrette nœud (≈ 2-3 €) et la poser sur ton bureau le 15 au soir"
+                "À COMPLÉTER : fabriquer la carte avant le 16 (imprimante ou feutres + carton) et l'aimanter sur le frigo le 15 au soir"
             ],
             "lien": null
         },
@@ -303,14 +328,15 @@
             "day": 17,
             "type": "indice",
             "kicker": "Édition du 17 décembre · enquête exclusive",
-            "headline": "Indice n° 1 : c'est doux",
-            "text": "Demain, on fête notre Noël à nous. La rédaction a ouvert une enquête sur ton cadeau. Premier élément : c'est doux. Elle n'en dira pas plus (pour l'instant).",
+            "headline": "Indice : il faudra bien s'en occuper",
+            "text": "Demain, on fête notre Noël à nous. La rédaction a ouvert une enquête sur ton cadeau. Un seul élément a fuité : il faudra bien s'en occuper. Elle n'en dira pas plus.",
             "signature": "— Le Scrib, envoyé spécial",
             "media": null,
             "poster": null,
             "caption": null,
             "voucher": null,
             "cachette": null,
+            "liste": null,
             "todo": [],
             "lien": null
         },
@@ -319,13 +345,14 @@
             "type": "note",
             "kicker": "Édition spéciale · 18 décembre · 1 an & notre Noël",
             "headline": "Un an. Édition anniversaire",
-            "text": "À COMPLÉTER : ta lettre des 1 an, qui commence par « Ma petite chérie, », 5 à 8 lignes : comment tout a commencé, un moment précis de l'année, ce que tu as hâte de vivre avec elle. Puis une phrase sur la journée (hôtel + spa, et notre Noël à nous ce soir). P.S. de la rédaction : dernier indice, il adore les glands. Réponse ce soir ✦",
+            "text": "À COMPLÉTER : ta lettre des 1 an, qui commence par « Ma petite chérie, », 5 à 8 lignes : comment tout a commencé, un moment précis de l'année, ce que tu as hâte de vivre avec elle. Puis une phrase sur la journée (hôtel + spa, et notre Noël à nous ce soir). P.S. de la rédaction : la réponse à l'enquête, c'est ce soir ✦",
             "signature": "— Ton Tchotchina",
             "media": null,
             "poster": null,
             "caption": null,
             "voucher": null,
             "cachette": null,
+            "liste": null,
             "todo": [
                 "À COMPLÉTER : écrire la lettre des 1 an",
                 "À COMPLÉTER : adapter la phrase sur l'hôtel-spa si c'est encore une surprise pour elle",
@@ -349,6 +376,7 @@
                 "validUntil": "2027-01-31"
             },
             "cachette": null,
+            "liste": null,
             "todo": [],
             "lien": null
         },
@@ -364,6 +392,7 @@
             "caption": "Plénitude Arena, 1er avril",
             "voucher": null,
             "cachette": null,
+            "liste": null,
             "todo": [],
             "lien": null
         },
@@ -379,6 +408,7 @@
             "caption": null,
             "voucher": null,
             "cachette": null,
+            "liste": null,
             "todo": [
                 "À COMPLÉTER : préparer la playlist (15-20 titres : vos chansons, ses artistes préférés) avant le 21 et coller le lien"
             ],
@@ -400,6 +430,7 @@
                 "validUntil": "2026-12-24"
             },
             "cachette": null,
+            "liste": null,
             "todo": [],
             "lien": null
         },
@@ -415,6 +446,7 @@
             "caption": "À COMPLÉTER : ex. « Notre Noël à nous, 18 décembre ✦ »",
             "voucher": null,
             "cachette": null,
+            "liste": null,
             "todo": [
                 "À COMPLÉTER : ajouter une photo prise le 18 (hôtel, spa ou ouverture du cadeau) entre le 19 et le 22 (/media/23.jpg)"
             ],
@@ -436,17 +468,17 @@
                 "validUntil": "2027-12-24"
             },
             "cachette": null,
+            "liste": null,
             "todo": [],
             "lien": null
         }
     ],
     "budget": {
-        "total": "≈ 5 €",
+        "total": "≈ 2 €",
         "detail": {
             "1": "0 € (un mot + un bon câlin)",
             "8": "≈ 2 € (Bêtises de Cambrai)",
-            "14": "0 € (carte de presse faite main)",
-            "16": "≈ 2-3 € (barrette nœud)"
+            "16": "0 € (carte de presse faite main)"
         }
     },
     "surnoms": {
