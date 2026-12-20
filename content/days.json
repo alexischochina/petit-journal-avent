@@ -409,10 +409,8 @@
             "voucher": null,
             "cachette": null,
             "liste": null,
-            "todo": [
-                "À COMPLÉTER : préparer la playlist (15-20 titres : vos chansons, ses artistes préférés) avant le 21 et coller le lien"
-            ],
-            "lien": "À COMPLÉTER : lien de la playlist (Spotify, Deezer ou Apple Music)"
+            "todo": [],
+            "lien": "https://open.spotify.com/playlist/14lS5SNpBOIH38KQuzSFlo?si=365b7be1f5ff4af0"
         },
         {
             "day": 22,
