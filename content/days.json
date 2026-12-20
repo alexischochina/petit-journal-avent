@@ -345,7 +345,7 @@
             "type": "note",
             "kicker": "Édition spéciale · 18 décembre · 1 an & notre Noël",
             "headline": "Un an. Édition anniversaire",
-            "text": "À COMPLÉTER : ta lettre des 1 an, qui commence par « Ma petite chérie, », 5 à 8 lignes : comment tout a commencé, un moment précis de l'année, ce que tu as hâte de vivre avec elle. Puis une phrase sur la journée (hôtel + spa, et notre Noël à nous ce soir). P.S. de la rédaction : la réponse à l'enquête, c'est ce soir ✦",
+            "text": null,
             "signature": "— Ton Tchotchina",
             "media": null,
             "poster": null,
@@ -353,11 +353,7 @@
             "voucher": null,
             "cachette": null,
             "liste": null,
-            "todo": [
-                "À COMPLÉTER : écrire la lettre des 1 an",
-                "À COMPLÉTER : adapter la phrase sur l'hôtel-spa si c'est encore une surprise pour elle",
-                "À COMPLÉTER : emporter la peluche à l'hôtel"
-            ],
+            "todo": [],
             "lien": null
         },
         {
