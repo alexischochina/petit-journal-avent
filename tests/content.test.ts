@@ -38,8 +38,10 @@ describe('champs qui ne doivent jamais partir au navigateur', () => {
 })
 
 describe('cases incomplètes servies dégradées', () => {
-    test('case 21 sans lien tant que la playlist manque', () => {
-        assert.equal(publicDay(entry(21), options).lien, null)
+    test('lien servi seulement complet et en http(s)', () => {
+        assert.equal(publicDay({...entry(21), lien: `${INCOMPLETE_MARKER} : lien`}, options).lien, null)
+        assert.equal(publicDay({...entry(21), lien: 'javascript:alert(1)'}, options).lien, null)
+        assert.match(publicDay(entry(21), options).lien ?? '', /^https:\/\/open\.spotify\.com\//)
     })
 
     test('case 23 sans photo ni légende', () => {
