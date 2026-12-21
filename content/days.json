@@ -413,14 +413,14 @@
             "type": "defi",
             "kicker": "Édition du 22 décembre · correspondance",
             "headline": "Défi : envoie des nouvelles du Nord",
-            "text": "La rédaction manque d'images. Mission du jour : une photo de toi devant le sapin familial, et si possible ta grand-mère qui dit « Joyeux Noël Alexis ». À envoyer à ton envoyé spécial, coincé à Troyes.",
+            "text": "La rédaction manque d'images. Mission du jour : une photo de toi devant le sapin, guests surprises autorisés. À envoyer à ton envoyé spécial, coincé à Troyes.",
             "signature": "— Le Scrib, envoyé spécial",
             "media": null,
             "poster": null,
             "caption": null,
             "voucher": {
                 "title": "Défi correspondance",
-                "details": "Photo du sapin familial + bonus grand-mère.",
+                "details": "Photo devant le sapin, guests surprises autorisés.",
                 "validUntil": "2026-12-24"
             },
             "cachette": null,
@@ -437,13 +437,11 @@
             "signature": "— Tchotchina",
             "media": "/media/23.jpg",
             "poster": null,
-            "caption": "À COMPLÉTER : ex. « Notre Noël à nous, 18 décembre ✦ »",
+            "caption": "Notre Noël à nous, 18 décembre ✦",
             "voucher": null,
             "cachette": null,
             "liste": null,
-            "todo": [
-                "À COMPLÉTER : ajouter une photo prise le 18 (hôtel, spa ou ouverture du cadeau) entre le 19 et le 22 (/media/23.jpg)"
-            ],
+            "todo": [],
             "lien": null
         },
         {
