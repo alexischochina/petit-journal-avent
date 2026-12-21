@@ -44,8 +44,8 @@ describe('cases incomplètes servies dégradées', () => {
         assert.match(publicDay(entry(21), options).lien ?? '', /^https:\/\/open\.spotify\.com\//)
     })
 
-    test('case 23 sans photo ni légende', () => {
-        const result = publicDay(entry(23), options)
+    test('photo absente et légende « À COMPLÉTER » : ni photo ni légende', () => {
+        const result = publicDay({...entry(23), media: '/media/99.jpg', caption: `${INCOMPLETE_MARKER} : légende`}, options)
         assert.equal(result.media, null)
         assert.equal(result.caption, null)
     })
